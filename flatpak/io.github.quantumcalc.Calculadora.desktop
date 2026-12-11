@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Calculadora Ultra Quântica 5000
+Comment=Calculadora científica com tema quântico
+Exec=quantum-calc
+Icon=io.github.quantumcalc.Calculadora
+Terminal=false
+Categories=Utility;Calculator;
+StartupWMClass=io.github.quantumcalc.Calculadora

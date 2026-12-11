@@ -1,0 +1,46 @@
+/* Tema quântico: ciano, azul e roxo sobre fundo escuro.
+   Fontes em pt, para acompanhar o escalonamento de DPI. */
+QWidget {
+    background-color: #0b0f1e;
+    color: #e8f1ff;
+    font-family: "Inter", "Segoe UI", "Noto Sans", "DejaVu Sans", sans-serif;
+    font-size: 12pt;
+}
+QLabel#title { color: #22d3ee; font-weight: bold; }
+QLabel#message { color: #a9b8d6; min-height: 2.4em; }
+QLabel#message[error="true"] { color: #ff8fa3; }
+
+QLineEdit#display {
+    background-color: #121a30;
+    border: 2px solid #3b82f6;
+    border-radius: 8px;
+    padding: 10px;
+    font-family: "JetBrains Mono", "Cascadia Mono", "Consolas", "DejaVu Sans Mono", monospace;
+    font-size: 22pt;
+    selection-background-color: #7c3aed;
+}
+QLineEdit#display:focus { border-color: #22d3ee; }
+
+QPushButton {
+    background-color: #18223f;
+    border: 1px solid #2c3a66;
+    border-radius: 8px;
+    padding: 8px 10px;
+    min-width: 2.6em;
+}
+QPushButton:hover { border-color: #22d3ee; }
+QPushButton:pressed { background-color: #2c3a66; }
+
+QPushButton[role="func"] { color: #7ee7f7; }
+QPushButton[role="operator"] { color: #c4a7ff; font-size: 15pt; }
+QPushButton[role="clear"] { color: #ff8fa3; }
+QPushButton[role="digit"] { font-size: 15pt; }
+QPushButton[role="equals"] {
+    background-color: #6d28d9;
+    border-color: #a78bfa;
+    color: #ffffff;
+    font-size: 17pt;
+    font-weight: bold;
+}
+QPushButton[role="equals"]:hover { background-color: #7c3aed; }
+QPushButton#angle { color: #c4a7ff; font-weight: bold; }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.quantumcalc.Calculadora</id>
+  <name>Calculadora Ultra Quântica 5000</name>
+  <summary>Calculadora científica com tema quântico</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary</project_license>
+  <developer id="io.github.quantumcalc">
+    <name>Equipe Ultra Quântica</name>
+  </developer>
+  <description>
+    <p>Calculadora científica com avaliador seguro, modos em graus e radianos e tema escuro.</p>
+  </description>
+  <launchable type="desktop-id">io.github.quantumcalc.Calculadora.desktop</launchable>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-10"/>
+  </releases>
+</component>

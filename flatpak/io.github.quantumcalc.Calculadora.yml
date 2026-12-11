@@ -1,0 +1,47 @@
+app-id: io.github.quantumcalc.Calculadora
+runtime: org.kde.Platform
+runtime-version: '6.11'
+sdk: org.kde.Sdk
+base: io.qt.PySide.BaseApp
+base-version: '6.11'
+command: quantum-calc
+
+# Sem rede e sem acesso a arquivos: a calculadora não precisa deles.
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+
+build-options:
+  env:
+    BASEAPP_REMOVE_WEBENGINE: '1'
+    # Remover esta linha quando entrarem os gráficos (matplotlib usa NumPy).
+    BASEAPP_DISABLE_NUMPY: '1'
+
+cleanup-commands:
+  - /app/cleanup-BaseApp.sh
+
+modules:
+  - name: quantum-calc
+    buildsystem: simple
+    build-commands:
+      - pip3 install --no-deps --no-index --no-build-isolation --prefix=${FLATPAK_DEST} .
+      - install -Dm644 io.github.quantumcalc.Calculadora.desktop -t ${FLATPAK_DEST}/share/applications
+      - install -Dm644 io.github.quantumcalc.Calculadora.metainfo.xml -t ${FLATPAK_DEST}/share/metainfo
+      - install -Dm644 io.github.quantumcalc.Calculadora.svg -t ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps
+    sources:
+      # Só o necessário, para não copiar o .venv local.
+      - type: dir
+        path: ../src
+        dest: src
+      - type: file
+        path: ../pyproject.toml
+      - type: file
+        path: ../README.md
+      - type: file
+        path: io.github.quantumcalc.Calculadora.desktop
+      - type: file
+        path: io.github.quantumcalc.Calculadora.metainfo.xml
+      - type: file
+        path: io.github.quantumcalc.Calculadora.svg
